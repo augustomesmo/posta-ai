@@ -2,281 +2,311 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laboratório de Post | Ideias que viram conteúdo</title>
-  <meta name="description" content="Crie posts, legendas, roteiros e carrosséis para seu negócio com inteligência artificial.">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { font-family: 'DM Sans', sans-serif; }
-    h1,h2,h3,.brand { font-family: 'Space Grotesk', sans-serif; }
-    body { background: #f8f7f4; color: #20201e; }
-    .gradient { background: linear-gradient(135deg,#a78bfa,#7255e8); }
-    .card { background: white; border: 1px solid #eceae5; }
-    .format-option { cursor:pointer; transition:.2s; }
-    .format-option.selected {
-      border-color:#8869ed;
-      background:#f3efff;
-      color:#704ee0;
-      box-shadow:0 0 0 1px #8869ed;
-    }
-    .format-option:hover { transform:translateY(-2px); }
-    .btn-main { background:#7956e8; transition:.2s; }
-    .btn-main:hover { background:#6744d5; transform:translateY(-1px); }
-    .result-content { white-space:pre-wrap; line-height:1.8; }
-    .dot { width:7px;height:7px;border-radius:50%;background:#9a7cf3; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratório de Post | Crie. Experimente. Publique.</title>
+<meta name="description" content="Seu estúdio de criação de conteúdo com inteligência artificial.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090a10;color:#f5f5fa;font-family:'DM Sans',sans-serif}
+h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif}
+:root{--purple:#9875ff;--muted:#9293a6;--panel:#11121b;--border:#252633}
+.sidebar{width:245px;background:#0d0e16;border-right:1px solid var(--border);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;padding:27px 18px;z-index:10}
+.main{margin-left:245px;min-height:100vh}
+.logo-icon{background:linear-gradient(135deg,#a98bff,#6745e8);box-shadow:0 0 28px #8761ff40}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:10px;color:#9697a9;font-size:13px;font-weight:600;transition:.2s}
+.nav-item:hover,.nav-item.active{background:#1c1a2c;color:#c3b3ff}
+.nav-item.active{border:1px solid #39304f}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:17px}
+.muted{color:var(--muted)}
+.glow{background:radial-gradient(ellipse at 75% 0%,#7955e52c,transparent 48%),linear-gradient(135deg,#171426,#10111a 70%)}
+.gradient-text{background:linear-gradient(90deg,#c6b4ff,#8c6cff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.btn{background:linear-gradient(110deg,#9875ff,#7653e9);color:white;transition:.2s;box-shadow:0 5px 24px #825cfb2a}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.field{background:#0b0c13;border:1px solid #30313f;color:#f5f5fa;border-radius:11px;width:100%;padding:13px 14px;outline:none;font-size:13px}
+.field:focus{border-color:#9875ff;box-shadow:0 0 0 3px #9875ff18}
+.field::placeholder{color:#696b7c}
+.format{background:#14151f;border:1px solid #2c2d3b;border-radius:13px;padding:15px;text-align:left;transition:.2s;cursor:pointer}
+.format:hover{border-color:#7961bd;transform:translateY(-2px)}
+.format.selected{background:#211b35;border-color:#9875ff;box-shadow:0 0 0 1px #9875ff}
+.format.selected .format-name{color:#c8b7ff}
+.result-content{white-space:pre-wrap;line-height:1.85}
+.tag{border:1px solid #383049;background:#211a33;color:#c5b3ff;border-radius:100px;padding:5px 10px;font-size:10px;font-weight:700}
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-thumb{background:#30303e;border-radius:10px}
+@media(max-width:850px){
+.sidebar{width:65px;padding:22px 9px}
+.sidebar .nav-label,.sidebar .brand-text,.sidebar .sidebar-bottom{display:none}
+.sidebar .nav-item{justify-content:center;padding:13px 0;font-size:18px}
+.sidebar .logo-wrap{justify-content:center}
+.main{margin-left:65px}
+}
+@media(max-width:560px){
+.sidebar{display:none}
+.main{margin-left:0}
+.mobile-top{display:flex!important}
+.hero-title{font-size:39px!important}
+}
+</style>
 </head>
 
 <body>
-  <header class="border-b border-stone-200 bg-white">
-    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <div class="gradient w-10 h-10 rounded-xl flex items-center justify-center text-white text-xl font-bold">L.</div>
-        <div>
-          <div class="brand font-bold text-lg leading-tight">Laboratório de Post</div>
-          <div class="text-xs text-stone-500">Seu laboratório criativo</div>
-        </div>
-      </a>
-      <div class="hidden sm:flex items-center gap-2 text-sm text-stone-500">
-        <span class="dot"></span> Criatividade potencializada por IA
-      </div>
+
+<aside class="sidebar">
+  <div class="flex items-center gap-3 logo-wrap mb-12 px-2">
+    <div class="logo-icon w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-xl">L.</div>
+    <div class="brand-text">
+      <div class="brand font-bold text-sm">Laboratório</div>
+      <div class="text-xs muted">DE POST</div>
     </div>
-  </header>
+  </div>
 
-  <main class="max-w-5xl mx-auto px-5 py-12 md:py-16">
+  <div class="nav-label text-xs muted uppercase tracking-widest font-bold px-3 mb-3">Workspace</div>
+  <nav class="space-y-2">
+    <a href="#inicio" class="nav-item active"><span>⌂</span><span class="nav-label">Visão geral</span></a>
+    <a href="#criador" class="nav-item"><span>✧</span><span class="nav-label">Criar conteúdo</span></a>
+  </nav>
 
-    <section class="text-center mb-12">
-      <div class="inline-flex items-center gap-2 bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-xs font-bold mb-6">
-        ✦ SEU NOVO PARCEIRO DE CONTEÚDO
+  <div class="mt-10 nav-label text-xs muted uppercase tracking-widest font-bold px-3 mb-3">Seu laboratório</div>
+  <div class="panel p-4 mt-auto">
+    <div class="text-xl mb-3">⚡</div>
+    <div class="text-sm font-bold mb-1 nav-label">Ideias em movimento</div>
+    <p class="text-xs muted leading-relaxed nav-label">Transforme sua próxima ideia em uma publicação incrível.</p>
+    <a href="#criador" class="block text-center text-xs font-bold mt-4 py-2 rounded-lg btn">Criar agora ↗</a>
+  </div>
+
+  <div class="sidebar-bottom mt-5 px-2 text-xs muted">LABORATÓRIO DE POST · 2026</div>
+</aside>
+
+<main class="main">
+  <div class="mobile-top hidden items-center justify-between p-4 border-b border-[#252633]">
+    <div class="flex items-center gap-2">
+      <div class="logo-icon w-9 h-9 rounded-lg flex items-center justify-center font-bold">L.</div>
+      <span class="brand font-bold text-sm">Laboratório de Post</span>
+    </div>
+    <a href="#criador" class="text-xs text-purple-300 font-bold">Criar conteúdo ↗</a>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-5 md:px-10 py-8 md:py-10">
+
+    <section id="inicio" class="mb-10">
+      <div class="flex items-center justify-between mb-10">
+        <div>
+          <div class="text-xs muted mb-2">WORKSPACE / INÍCIO</div>
+          <h2 class="text-xl font-bold">Seu espaço criativo.</h2>
+        </div>
+        <div class="tag flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span> LABORATÓRIO ONLINE</div>
       </div>
-      <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-tight mb-5">
-        Ideias que viram <span class="text-purple-600">conteúdo.</span>
-      </h1>
-      <p class="text-stone-500 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-        Chega de quebrar a cabeça pensando no que postar.
-        Conte um pouco sobre seu negócio e deixe a criatividade trabalhar.
-      </p>
+
+      <div class="glow border border-[#373047] rounded-3xl p-7 md:p-12 relative overflow-hidden">
+        <div class="absolute -right-12 -top-24 w-80 h-80 rounded-full border border-purple-400/10"></div>
+        <div class="absolute -right-2 -top-14 w-64 h-64 rounded-full border border-purple-400/10"></div>
+        <div class="relative max-w-2xl">
+          <div class="tag mb-6 inline-block">✦ INTELIGÊNCIA CRIATIVA</div>
+          <h1 class="hero-title text-4xl md:text-6xl font-bold leading-tight tracking-tight mb-5">
+            Sua próxima grande ideia começa <span class="gradient-text">aqui.</span>
+          </h1>
+          <p class="muted text-sm md:text-base leading-relaxed max-w-lg mb-8">
+            Crie legendas, roteiros, carrosséis e muito mais. Seu parceiro criativo para transformar ideias em conteúdo e conteúdo em oportunidades.
+          </p>
+          <a href="#criador" class="btn inline-flex items-center gap-3 rounded-xl px-6 py-4 font-bold text-sm">✧ Começar a criar <span>→</span></a>
+        </div>
+        <div class="hidden md:block absolute right-12 bottom-10 text-8xl opacity-20">✳</div>
+      </div>
     </section>
 
-    <section class="card rounded-3xl p-6 md:p-9 shadow-sm">
-      <div class="flex items-center gap-3 mb-7">
-        <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl">🧪</div>
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+      <div class="panel p-5">
+        <div class="flex justify-between items-start mb-5"><span class="text-2xl">✍️</span><span class="muted text-xs">01</span></div>
+        <h3 class="font-bold mb-1">Criação de conteúdo</h3>
+        <p class="muted text-xs leading-relaxed">Encontre as palavras certas para sua marca.</p>
+      </div>
+      <div class="panel p-5">
+        <div class="flex justify-between items-start mb-5"><span class="text-2xl">🎬</span><span class="muted text-xs">02</span></div>
+        <h3 class="font-bold mb-1">Roteiros criativos</h3>
+        <p class="muted text-xs leading-relaxed">Transforme ideias em vídeos que prendem a atenção.</p>
+      </div>
+      <div class="panel p-5">
+        <div class="flex justify-between items-start mb-5"><span class="text-2xl">🚀</span><span class="muted text-xs">03</span></div>
+        <h3 class="font-bold mb-1">Estratégia de marca</h3>
+        <p class="muted text-xs leading-relaxed">Crie conteúdos com objetivos claros.</p>
+      </div>
+    </section>
+
+    <section id="criador" class="scroll-mt-8">
+      <div class="flex items-end justify-between mb-6">
         <div>
-          <h2 class="font-bold text-xl">Vamos criar alguma coisa?</h2>
-          <p class="text-sm text-stone-500">Preencha os campos e prepare sua próxima publicação.</p>
+          <div class="text-xs text-purple-300 font-bold tracking-widest mb-2">01 / ESTÚDIO DE CRIAÇÃO</div>
+          <h2 class="text-2xl md:text-3xl font-bold">Vamos experimentar?</h2>
+          <p class="muted text-sm mt-2">Configure sua ideia. A criatividade fica por nossa conta.</p>
         </div>
+        <span class="hidden sm:block text-xs muted">POWERED BY AI ✦</span>
       </div>
 
-      <form id="creatorForm" class="space-y-7">
+      <form id="creatorForm" class="panel p-5 md:p-8 space-y-7">
 
         <div>
-          <label class="block font-bold text-sm mb-2">1. Sobre o que é o seu negócio?</label>
-          <textarea id="business" required rows="3" maxlength="1500"
-            placeholder="Ex.: Tenho uma cafeteria em São Paulo. Meu público são jovens que gostam de café especial e ambientes aconchegantes..."
-            class="w-full border border-stone-200 rounded-xl p-4 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 resize-y text-sm"></textarea>
-          <p class="text-xs text-stone-400 mt-2">Quanto mais detalhes você fornecer, melhor será o conteúdo.</p>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="tag">01</span>
+            <label class="font-bold text-sm">Conte sobre seu negócio</label>
+          </div>
+          <textarea id="business" required maxlength="1500" rows="4" class="field resize-y" placeholder="Ex.: Tenho uma loja de roupas femininas. Meu público são mulheres de 20 a 35 anos que gostam de moda acessível e tendências..."></textarea>
+          <div class="text-right text-xs muted mt-2">Quanto mais contexto, melhor o resultado.</div>
         </div>
 
         <div>
-          <label class="block font-bold text-sm mb-3">2. O que vamos criar?</label>
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="formats">
-            <button type="button" data-value="Legenda para Instagram" class="format-option selected border rounded-xl p-4 text-left">
-              <div class="text-2xl mb-2">✍️</div>
-              <div class="font-bold text-sm">Legenda</div>
-              <div class="text-xs text-stone-500 mt-1">Textos que conectam</div>
+          <div class="flex items-center gap-3 mb-4"><span class="tag">02</span><label class="font-bold text-sm">O que vamos criar?</label></div>
+          <div id="formats" class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <button type="button" data-value="Legenda para Instagram" class="format selected">
+              <div class="text-2xl mb-3">✍️</div><div class="format-name font-bold text-sm">Legenda</div><div class="muted text-xs mt-1">Textos que conectam</div>
             </button>
-            <button type="button" data-value="Roteiro de Reels" class="format-option border rounded-xl p-4 text-left">
-              <div class="text-2xl mb-2">🎬</div>
-              <div class="font-bold text-sm">Roteiro de Reels</div>
-              <div class="text-xs text-stone-500 mt-1">Vídeos com propósito</div>
+            <button type="button" data-value="Roteiro de Reels" class="format">
+              <div class="text-2xl mb-3">🎬</div><div class="format-name font-bold text-sm">Roteiro de Reels</div><div class="muted text-xs mt-1">Vídeos com propósito</div>
             </button>
-            <button type="button" data-value="Carrossel para Instagram" class="format-option border rounded-xl p-4 text-left">
-              <div class="text-2xl mb-2">📲</div>
-              <div class="font-bold text-sm">Carrossel</div>
-              <div class="text-xs text-stone-500 mt-1">Conteúdo em slides</div>
+            <button type="button" data-value="Carrossel para Instagram" class="format">
+              <div class="text-2xl mb-3">▤</div><div class="format-name font-bold text-sm">Carrossel</div><div class="muted text-xs mt-1">Ideias em slides</div>
             </button>
-            <button type="button" data-value="Ideias de posts" class="format-option border rounded-xl p-4 text-left">
-              <div class="text-2xl mb-2">💡</div>
-              <div class="font-bold text-sm">Ideias de posts</div>
-              <div class="text-xs text-stone-500 mt-1">Inspiração para postar</div>
+            <button type="button" data-value="Ideias de posts" class="format">
+              <div class="text-2xl mb-3">💡</div><div class="format-name font-bold text-sm">Ideias de posts</div><div class="muted text-xs mt-1">Inspiração sem limites</div>
             </button>
-            <button type="button" data-value="Hashtags estratégicas" class="format-option border rounded-xl p-4 text-left">
-              <div class="text-2xl mb-2">#️⃣</div>
-              <div class="font-bold text-sm">Hashtags</div>
-              <div class="text-xs text-stone-500 mt-1">Mais possibilidades</div>
+            <button type="button" data-value="Hashtags estratégicas" class="format">
+              <div class="text-2xl mb-3">#️⃣</div><div class="format-name font-bold text-sm">Hashtags</div><div class="muted text-xs mt-1">Encontre seu público</div>
             </button>
-            <button type="button" data-value="Pacote de conteúdo" class="format-option border rounded-xl p-4 text-left">
-              <div class="text-2xl mb-2">🚀</div>
-              <div class="font-bold text-sm">Pacote completo</div>
-              <div class="text-xs text-stone-500 mt-1">Várias ideias juntas</div>
+            <button type="button" data-value="Pacote de conteúdo" class="format">
+              <div class="text-2xl mb-3">✧</div><div class="format-name font-bold text-sm">Pacote completo</div><div class="muted text-xs mt-1">Uma estratégia inteira</div>
             </button>
           </div>
           <input type="hidden" id="format" value="Legenda para Instagram">
         </div>
 
-        <div>
-          <label class="block font-bold text-sm mb-3">3. Qual é o objetivo do conteúdo?</label>
-          <select id="objective" class="w-full border border-stone-200 rounded-xl p-4 bg-white outline-none focus:border-purple-500 text-sm">
-            <option value="Atrair novos clientes">Atrair novos clientes</option>
-            <option value="Vender um produto ou serviço">Vender um produto ou serviço</option>
-            <option value="Gerar engajamento">Gerar engajamento</option>
-            <option value="Fortalecer a marca">Fortalecer minha marca</option>
-            <option value="Educar e informar o público">Educar e informar</option>
-            <option value="Divulgar uma novidade ou promoção">Divulgar uma novidade ou promoção</option>
-          </select>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div>
+            <div class="flex items-center gap-3 mb-3"><span class="tag">03</span><label class="font-bold text-sm">Objetivo da publicação</label></div>
+            <select id="objective" class="field">
+              <option value="Atrair novos clientes">Atrair novos clientes</option>
+              <option value="Vender um produto ou serviço">Vender produtos ou serviços</option>
+              <option value="Gerar engajamento">Gerar engajamento</option>
+              <option value="Fortalecer a marca">Fortalecer minha marca</option>
+              <option value="Educar e informar o público">Educar e informar</option>
+              <option value="Divulgar uma novidade ou promoção">Divulgar uma novidade ou promoção</option>
+            </select>
+          </div>
+          <div>
+            <div class="flex items-center gap-3 mb-3"><span class="tag">04</span><label class="font-bold text-sm">Personalidade da marca</label></div>
+            <select id="tone" class="field">
+              <option value="Descontraído e próximo">Descontraído e próximo</option>
+              <option value="Profissional e confiável">Profissional e confiável</option>
+              <option value="Criativo e divertido">Criativo e divertido</option>
+              <option value="Persuasivo e comercial">Persuasivo e comercial</option>
+              <option value="Sofisticado e elegante">Sofisticado e elegante</option>
+              <option value="Didático e informativo">Didático e informativo</option>
+            </select>
+          </div>
         </div>
 
         <div>
-          <label class="block font-bold text-sm mb-3">4. Qual estilo de comunicação combina com você?</label>
-          <select id="tone" class="w-full border border-stone-200 rounded-xl p-4 bg-white outline-none focus:border-purple-500 text-sm">
-            <option value="Descontraído e próximo">Descontraído e próximo</option>
-            <option value="Profissional e confiável">Profissional e confiável</option>
-            <option value="Criativo e divertido">Criativo e divertido</option>
-            <option value="Persuasivo e comercial">Persuasivo e comercial</option>
-            <option value="Sofisticado e elegante">Sofisticado e elegante</option>
-            <option value="Didático e informativo">Didático e informativo</option>
-          </select>
+          <div class="flex items-center gap-3 mb-3"><span class="tag">05</span><label class="font-bold text-sm">Algum detalhe extra? <span class="muted font-normal">(opcional)</span></label></div>
+          <input id="extra" maxlength="500" class="field" placeholder="Ex.: Quero divulgar uma promoção especial de inauguração...">
         </div>
 
-        <div>
-          <label class="block font-bold text-sm mb-2">5. Alguma informação adicional? <span class="font-normal text-stone-400">(opcional)</span></label>
-          <input id="extra" type="text" maxlength="500"
-            placeholder="Ex.: Quero divulgar uma promoção de inauguração..."
-            class="w-full border border-stone-200 rounded-xl p-4 outline-none focus:border-purple-500 text-sm">
+        <div class="border-t border-[#292a38] pt-6">
+          <button id="generate" type="submit" class="btn w-full rounded-xl py-4 font-bold text-sm">
+            ✧ Gerar conteúdo com IA <span class="ml-2">→</span>
+          </button>
+          <p class="muted text-center text-xs mt-4">Seu próximo conteúdo está a poucos cliques de distância.</p>
         </div>
-
-        <button id="generate" type="submit" class="btn-main text-white rounded-xl w-full py-4 font-bold text-base shadow-lg shadow-purple-200">
-          ✨ Gerar meu conteúdo
-        </button>
-
-        <p class="text-center text-xs text-stone-400">Criatividade, estratégia e inteligência artificial trabalhando juntas.</p>
       </form>
     </section>
 
-    <section id="resultSection" class="hidden mt-8 card rounded-3xl p-6 md:p-9 shadow-sm">
+    <section id="resultSection" class="hidden mt-8 panel p-5 md:p-8">
       <div class="flex items-center justify-between gap-3 mb-6">
-        <div>
-          <div class="text-purple-600 text-xs font-bold uppercase tracking-wider mb-1">Resultado do laboratório</div>
-          <h2 class="text-2xl font-bold">Seu conteúdo está pronto! 🎉</h2>
-        </div>
-        <button id="copy" class="border border-stone-200 rounded-xl px-4 py-2 text-sm font-bold hover:bg-stone-50">📋 Copiar</button>
+        <div><div class="text-xs text-purple-300 font-bold tracking-widest mb-2">02 / RESULTADO</div><h2 class="text-2xl font-bold">Experimento concluído ✦</h2></div>
+        <button id="copy" class="border border-[#393a49] rounded-lg px-4 py-2 text-xs font-bold hover:bg-white/5">▣ Copiar</button>
       </div>
-      <div id="result" class="result-content text-sm text-stone-700 bg-stone-50 rounded-xl p-5"></div>
-      <button id="newContent" class="mt-6 text-purple-600 font-bold text-sm hover:underline">↻ Criar outro conteúdo</button>
+      <div id="result" class="result-content text-sm bg-[#0b0c13] border border-[#292a38] rounded-xl p-5"></div>
+      <button id="newContent" class="text-purple-300 text-sm font-bold mt-6">↻ Criar outra versão</button>
     </section>
 
-    <div id="error" class="hidden mt-5 p-4 rounded-xl bg-red-50 text-red-700 text-sm"></div>
+    <div id="error" class="hidden mt-5 p-4 rounded-xl border border-red-900 bg-red-950/40 text-red-300 text-sm"></div>
 
-    <section class="grid md:grid-cols-3 gap-4 mt-12">
-      <div class="p-5">
-        <div class="text-2xl mb-3">💡</div>
-        <h3 class="font-bold mb-1">Mais criatividade</h3>
-        <p class="text-sm text-stone-500">Encontre novas maneiras de conversar com seu público.</p>
-      </div>
-      <div class="p-5">
-        <div class="text-2xl mb-3">⚡</div>
-        <h3 class="font-bold mb-1">Menos tempo</h3>
-        <p class="text-sm text-stone-500">Simplifique sua rotina de criação de conteúdo.</p>
-      </div>
-      <div class="p-5">
-        <div class="text-2xl mb-3">🚀</div>
-        <h3 class="font-bold mb-1">Mais possibilidades</h3>
-        <p class="text-sm text-stone-500">Transforme ideias em oportunidades para seu negócio.</p>
-      </div>
-    </section>
-  </main>
+    <footer class="border-t border-[#252633] mt-16 pt-7 pb-8 flex flex-col sm:flex-row justify-between gap-3 muted text-xs">
+      <span>© 2026 Laboratório de Post</span>
+      <span>CRIATIVIDADE EM CONSTANTE EXPERIMENTAÇÃO. ✦</span>
+    </footer>
+  </div>
+</main>
 
-  <footer class="border-t border-stone-200 mt-10 bg-white">
-    <div class="max-w-5xl mx-auto px-5 py-7 flex flex-col sm:flex-row justify-between gap-3 text-xs text-stone-400">
-      <span>© 2026 Laboratório de Post. Feito para quem empreende.</span>
-      <span>Ideias que viram conteúdo. ✦</span>
-    </div>
-  </footer>
+<script>
+const formatButtons=document.querySelectorAll('.format');
+formatButtons.forEach(button=>{
+  button.addEventListener('click',()=>{
+    formatButtons.forEach(b=>b.classList.remove('selected'));
+    button.classList.add('selected');
+    document.getElementById('format').value=button.dataset.value;
+  });
+});
 
-  <script>
-    const formatButtons = document.querySelectorAll('.format-option');
+const form=document.getElementById('creatorForm');
+const generate=document.getElementById('generate');
+const resultSection=document.getElementById('resultSection');
+const result=document.getElementById('result');
+const error=document.getElementById('error');
 
-    formatButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        formatButtons.forEach(b => b.classList.remove('selected'));
-        button.classList.add('selected');
-        document.getElementById('format').value = button.dataset.value;
-      });
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data={
+    business:document.getElementById('business').value.trim(),
+    format:document.getElementById('format').value,
+    objective:document.getElementById('objective').value,
+    tone:document.getElementById('tone').value,
+    extra:document.getElementById('extra').value.trim()
+  };
+  if(!data.business)return;
+  generate.disabled=true;
+  generate.textContent='🧪 Preparando seu experimento...';
+  error.classList.add('hidden');
+  resultSection.classList.add('hidden');
+  try{
+    const response=await fetch('/.netlify/functions/gerar',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data)
     });
+    const responseData=await response.json();
+    if(!response.ok)throw new Error(responseData.error||'Não foi possível gerar o conteúdo.');
+    result.textContent=responseData.content;
+    resultSection.classList.remove('hidden');
+    resultSection.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    error.textContent=err.message.includes('Failed to fetch')
+      ?'A conexão com a inteligência artificial ainda não foi configurada. Vamos finalizar essa etapa em breve!'
+      :err.message;
+    error.classList.remove('hidden');
+  }finally{
+    generate.disabled=false;
+    generate.textContent='✧ Gerar conteúdo com IA →';
+  }
+});
 
-    const form = document.getElementById('creatorForm');
-    const generate = document.getElementById('generate');
-    const resultSection = document.getElementById('resultSection');
-    const result = document.getElementById('result');
-    const error = document.getElementById('error');
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(result.textContent);
+    const button=document.getElementById('copy');
+    button.textContent='✓ Copiado!';
+    setTimeout(()=>button.textContent='▣ Copiar',2000);
+  }catch{
+    error.textContent='Não foi possível copiar automaticamente.';
+    error.classList.remove('hidden');
+  }
+});
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const data = {
-        business: document.getElementById('business').value.trim(),
-        format: document.getElementById('format').value,
-        objective: document.getElementById('objective').value,
-        tone: document.getElementById('tone').value,
-        extra: document.getElementById('extra').value.trim()
-      };
-
-      if (!data.business) return;
-
-      generate.disabled = true;
-      generate.textContent = '🧪 Nosso laboratório está trabalhando...';
-      error.classList.add('hidden');
-      resultSection.classList.add('hidden');
-
-      try {
-        const response = await fetch('/.netlify/functions/gerar', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-
-        const responseData = await response.json();
-
-        if (!response.ok) {
-          throw new Error(responseData.error || 'Não foi possível gerar o conteúdo.');
-        }
-
-        result.textContent = responseData.content;
-        resultSection.classList.remove('hidden');
-        resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-      } catch (err) {
-        error.textContent = err.message.includes('Failed to fetch')
-          ? 'A conexão com a inteligência artificial ainda não foi configurada. Vamos finalizar essa etapa em breve!'
-          : err.message;
-        error.classList.remove('hidden');
-      } finally {
-        generate.disabled = false;
-        generate.textContent = '✨ Gerar meu conteúdo';
-      }
-    });
-
-    document.getElementById('copy').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(result.textContent);
-        document.getElementById('copy').textContent = '✓ Copiado!';
-        setTimeout(() => {
-          document.getElementById('copy').textContent = '📋 Copiar';
-        }, 2000);
-      } catch {
-        error.textContent = 'Não foi possível copiar automaticamente.';
-        error.classList.remove('hidden');
-      }
-    });
-
-    document.getElementById('newContent').addEventListener('click', () => {
-      resultSection.classList.add('hidden');
-      document.getElementById('business').focus();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  </script>
+document.getElementById('newContent').addEventListener('click',()=>{
+  resultSection.classList.add('hidden');
+  document.getElementById('business').focus();
+  document.getElementById('criador').scrollIntoView({behavior:'smooth'});
+});
+</script>
 </body>
 </html>
